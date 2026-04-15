@@ -1,5 +1,5 @@
 int compassX;
-int compassAngle;
+float compassAngle;
 
 void setup() {  //===============
   size(800, 600, P2D);
@@ -11,7 +11,9 @@ void draw() { //=================
   background(200);
   compass(compassX, 300, compassAngle);
   compassX = compassX + 5;
-  compassAngle = compassAngle + 5;
+  // Rotation speed based on mouseX: further right = faster spin
+  float speed = map(mouseX, 0, width, 0, 10);
+  compassAngle = compassAngle + speed;
   if (compassX > 1000) {
     compassX = -200;
   }
@@ -19,7 +21,7 @@ void draw() { //=================
 
 
 //           Parameters   
-void compass(int x, int y, int angle) { //==============
+void compass(int x, int y, float angle) { //==============
   pushMatrix();    //begin transformations
   translate(x, y);
   rotate(radians(angle));
